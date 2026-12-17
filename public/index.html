@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf8><title>FiberTipJar</title>
+<style>body{font-family:system-ui;max-width:680px;margin:40px auto;padding:0 16px;background:#0f1115;color:#eee}article{border:1px solid #333;border-radius:12px;padding:16px;margin:16px 0}button{background:#00c2a8;border:0;padding:8px 16px;border-radius:8px;cursor:pointer}code{word-break:break-all;background:#1c1f26;padding:8px;display:block;border-radius:8px}.tag{color:#ffb454}</style>
+<h1>⚡ FiberTipJar</h1><p>Pay per article with Fiber Network micropayments — no account, no card.</p><p id=mode></p><div id=list></div>
+<script>
+let demo=false;
+fetch('/api/articles').then(r=>r.json()).then(d=>{demo=d.demo;
+mode.innerHTML=demo?'<span class=tag>Demo mode (no Fiber node connected) — invoices simulated. Set FIBER_RPC_URL for real testnet payments.</span>':'Connected to Fiber node.';
+list.innerHTML=d.articles.map(a=>`<article><h2>${a.title}</h2><p>${a.teaser}</p><button onclick="buy('${a.id}')">Unlock for ${a.priceCkb} CKB</button><div id="o-${a.id}"></div></article>`).join('')});
+async function buy(id){const r=await fetch('/api/buy',{method:'POST',body:JSON.stringify({id})}).then(r=>r.json());
+const el=document.getElementById('o-'+id);
+el.innerHTML=`<p>Pay this Fiber invoice:</p><code>${r.invoice}</code>${demo?`<button onclick="pay('${r.paymentHash}','${id}')">Simulate payment (demo)</button>`:'<p>Waiting for payment…</p>'}`;
+const poll=setInterval(async()=>{const s=await fetch('/api/status?hash='+r.paymentHash).then(x=>x.json());
+if(s.status==='Paid'){clearInterval(poll);el.innerHTML='<p>✅ Paid via Fiber</p><p>'+s.body+'</p>'}},1500)}
+async function pay(hash,id){await fetch('/api/demo-pay',{method:'POST',body:JSON.stringify({hash})})}
+</script>

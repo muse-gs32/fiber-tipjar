@@ -1,0 +1,11 @@
+# CKBoost submission draft — FiberTipJar
+- Project: FiberTipJar — pay-per-read articles & creator tips over Fiber Network
+- Repo: https://github.com/muse-gs32/fiber-tipjar
+- Target users: independent writers, newsletter/blog publishers, AI-agent API sellers
+- Problem: card fees/minimums make sub-$1 content unsellable; subscriptions+ads are the only options
+- Solution: 1–2 CKB Fiber invoice per article; server verifies get_invoice=Paid by payment hash, then unlocks. No account/card.
+- Market research: micropayment demand shown by Lightning paywalls (e.g. sat-denominated article unlocks); CKB/Fiber adds UDT/stablecoin path and lower fees
+- User validation: demo flow testable in 30s; honest demo mode labelled, real mode via fnn RPC
+- Go-to-market: embed widget for blogs/newsletters, 5% take-rate, agent API metering as second segment
+- Fiber usage: new_invoice/get_invoice JSON-RPC adapter (shannon hex amounts, Fibt/Fibb), payment-hash-bound orders
+- AI disclosure: AI-assisted code, author-reviewed, tests included
